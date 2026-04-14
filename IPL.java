@@ -1,7 +1,9 @@
-class IPL{
-	int id;
-	String teamName;
-	String captain;
-	int trophies;
-}
+class Ipl {
+	Season[] seasons =new Season[5];
 
+	public void getIplDetails() {
+		for (Season season :seasons) {
+				season.getSeasonDetails();
+		}
+	}
+}
