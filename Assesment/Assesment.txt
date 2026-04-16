@@ -1,0 +1,156 @@
+1. Explain constuctor chaining using this() with example.
+	constuctor chaining is known as one constuctor  call another constructor 
+	and in this we use this() for constructr chaining.
+	
+2. Explain default values assigned to instance variables in java with example.
+		In java every datatyype have their default values, If e doesnt assign values 
+	for that variable, java can take default value based on type of data.
+		In java defaultvalue for int is zero, defaultvalue for boolean is false and 
+	defaultvalue for char is space and defaultvalue null for all object referenced types.
+	example: int number;  //0
+			 boolean isJava; //false
+			 String name; //null
+			 If print this directly java shows default values.
+			 
+3. write a java program to perform CRUD operations on an array:
+	create an array
+	read/display element
+	update an element
+	delete an alement
+	
+class IceCream{
+	String icecreams[]=new String[3];
+	int index;
+	public boolean createAccount(String iceCream){
+		boolean isAdded=false;
+		if(iceCream!=null){
+		icecreams[index++]=iceCream;
+		isAdded=true;
+		}
+		return isAdded;
+	}
+	
+	public void getIcecreams(){
+		for(String ice:icecreams){
+			System.out.println(ice);
+			}
+	}
+	
+	public void updateIcecream(String existingIce, newIce){
+		for(String ice:icecreams){
+			if(ice==existingIce){
+				icecreams[ice]=newIce;
+				System.out.println("Icecrea is updated");
+			}
+		}
+	}
+	public void deleteIcecream(String iceCream){
+		for(String ice:icecreams){
+			if(ice==iceCream){
+				icecreams[ice]=null;
+				System.out.println("Icecrea is deleted");
+			}
+		}
+	}
+	
+}
+class IceCreamRunner{
+	public static void main(String[] args){
+	createAccount("strawberry");
+	createAccount("chocolate");
+	
+	getIcecreams();
+	
+	updateIcecream("chocolate", "candy");
+	
+	deleteIcecream("strawberry");
+
+	}
+}
+
+4. write a program to demonstarte a default coostructor.
+
+class Product{
+	Product(){
+		System.out.println("constructor is called");
+		//default constructor
+	}
+	
+}
+class ProductRunner{
+	public static void main(String[] args){
+		Product ref=new Product();
+		System.out.println("when object is created constructor is called..This is a default constructor program");
+	}
+}
+
+5. Write a program using a parameterized constructor.
+
+class CalculationProgram{
+	CalculationProgram(){
+		System.out.println(default constructor is called);
+	}
+	
+	CalculationProgram(int num1, int num2){
+		System.out.println("This is a parameterized constructor");
+		int num=num1+num2;
+		System.out.println("total is: "+num);
+	}
+}
+
+class CalculationProgramRunner{
+	publc static void main(String[] args){
+		CalculationProgram ref= new CalculationProgram();
+		
+		CalculationProgram(10,20);  //For parameterized constructor
+	}
+}
+
+6. what is constructor in java? Who provide the default constructor.
+		Constructor is a special method in java, which contains same name as class name.
+		constructor having same as class name.
+		There is No return type to constructor.
+		Constructor is called when object is created.
+		Constructortypes
+			->default constructor: every class must have one default constructor, it is created by java.
+			->parameterized constructor: we can create constructor using class name and we rite any number of parameters in that.
+		Java is provide default constructor, in default every class has default constructor.
+		
+7. can a constructor have return type? why?
+
+		Constructor doesnt contain any return type,
+	it can not return anything. constructor have only 
+	constructor name with paranthesis , in parameterized 
+	constructor they contain parameters inside paranthesis.
+	Because, when object is created constructor is called, 
+	so, it have no return type, so constructor is called as a special method.
+	
+8. Give a real world example of a has-a relationship.
+
+	has a relationship builds the relationship bitween other class.
+	
+	class cricket{
+		public void getcricdetails(){
+			System.out.println(teamname);
+			System.out.println(players);
+			System.out.println(won);
+		}
+	}
+	class team{
+		String teamname;
+		int players;
+		int won;
+	}
+	class cricketRunner{
+		public static void main(String[] args){
+			cricket cric=new cricket();
+			team t= new team();
+			t.teamname="india";
+			t.players=11;
+			t.won=5;
+			
+			cric.team=team;
+			
+			getcricdetails();
+		}
+	}
